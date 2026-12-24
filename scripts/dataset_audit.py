@@ -30,6 +30,7 @@ SUSPICIOUS_KEYWORDS: dict[str, tuple[str, ...]] = {
         "seat", "interior", "dashboard", "engine", "carpet", "map", "diagram",
         "chart", "logo", "plaque", "sign", "marker", "memorial", "monument",
         "gauge", "newspaper", "stamp", "museum", "portrait",
+        "trunk", "tornado", "wreck",
     ),
     "trash": (
         "logo", "sign", "poster", "chart", "map", "diagram", "cartoon",
@@ -178,7 +179,7 @@ def _compute_dhash_grid(path: Path) -> tuple[int, list[int]]:
 
     with Image.open(path) as im:
         small = ImageOps.exif_transpose(im).convert("L").resize((9, 8), Image.Resampling.BILINEAR)
-        pixels = list(small.getdata())
+        pixels = list(small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata())
     dhash = 0
     bit = 0
     for y in range(8):
