@@ -1,4 +1,8 @@
-tensorflow>=2.15,<2.20
+# Note: TensorFlow 2.15–2.20 supports Python 3.9–3.12 (not Python 3.13/3.14).
+# Model training is recommended on Google Colab; scripts/dataset_audit.py and
+# tests/ use only the Python standard library and run on any Python 3.10+.
+tensorflow>=2.15,<2.21
 numpy>=1.24
 matplotlib>=3.7
 Pillow>=10.0
+jupyter>=1.0
