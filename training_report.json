@@ -1,0 +1,284 @@
+{
+  "model_name": "GradModel0.1.tflite",
+  "labels_name": "GradLabels.txt",
+  "app_model_name": "LightModel.tflite",
+  "app_labels_name": "labels.txt",
+  "tensorflow_version": "2.22.0",
+  "architecture": "mobilenetv2_transfer",
+  "resize_method": "bicubic",
+  "label_smoothing": 0.05,
+  "quantization": "dynamic_range",
+  "export_method": "saved_model",
+  "size_kb": 581.26,
+  "class_names": [
+    "flood",
+    "other",
+    "road",
+    "trash"
+  ],
+  "hai_app_thresholds": {
+    "reject_threshold": 0.4,
+    "borderline_upper": 0.65,
+    "flood_critical_threshold": 0.75
+  },
+  "contract": {
+    "input_shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "input_dtype": "<class 'numpy.float32'>",
+    "input_quantization": [
+      0.0,
+      0
+    ],
+    "output_shape": [
+      1,
+      4
+    ],
+    "output_dtype": "<class 'numpy.float32'>",
+    "output_quantization": [
+      0.0,
+      0
+    ]
+  },
+  "split_counts": {
+    "train": {
+      "flood": 224,
+      "other": 293,
+      "road": 242,
+      "trash": 246
+    },
+    "val": {
+      "flood": 40,
+      "other": 52,
+      "road": 43,
+      "trash": 44
+    },
+    "test": {
+      "flood": 73,
+      "other": 87,
+      "road": 73,
+      "trash": 73
+    }
+  },
+  "validation_metrics": {
+    "loss": 0.52499,
+    "accuracy": 0.86592,
+    "macro_f1": 0.86802,
+    "weighted_f1": 0.86566,
+    "low_confidence_rate": 0.14525,
+    "mean_conf_correct": 0.88707,
+    "mean_conf_wrong": 0.6379,
+    "per_class": {
+      "flood": {
+        "precision": 0.878,
+        "recall": 0.9,
+        "f1": 0.8889,
+        "support": 40
+      },
+      "other": {
+        "precision": 0.84,
+        "recall": 0.8077,
+        "f1": 0.8235,
+        "support": 52
+      },
+      "road": {
+        "precision": 0.8409,
+        "recall": 0.8605,
+        "f1": 0.8506,
+        "support": 43
+      },
+      "trash": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091,
+        "support": 44
+      }
+    },
+    "confusion_matrix": [
+      [
+        36,
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        42,
+        5,
+        2
+      ],
+      [
+        1,
+        3,
+        37,
+        2
+      ],
+      [
+        1,
+        3,
+        0,
+        40
+      ]
+    ],
+    "hai_app_policy": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.9469,
+      "issue_auto_accept_rate": 0.86614,
+      "issue_borderline_rate": 0.07087,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    }
+  },
+  "test_metrics": {
+    "loss": 0.62262,
+    "accuracy": 0.83987,
+    "macro_f1": 0.83901,
+    "weighted_f1": 0.83871,
+    "low_confidence_rate": 0.17974,
+    "mean_conf_correct": 0.86544,
+    "mean_conf_wrong": 0.65884,
+    "per_class": {
+      "flood": {
+        "precision": 0.7869,
+        "recall": 0.6575,
+        "f1": 0.7164,
+        "support": 73
+      },
+      "other": {
+        "precision": 0.7455,
+        "recall": 0.9425,
+        "f1": 0.8325,
+        "support": 87
+      },
+      "road": {
+        "precision": 0.9429,
+        "recall": 0.9041,
+        "f1": 0.9231,
+        "support": 73
+      },
+      "trash": {
+        "precision": 0.9385,
+        "recall": 0.8356,
+        "f1": 0.8841,
+        "support": 73
+      }
+    },
+    "confusion_matrix": [
+      [
+        48,
+        22,
+        1,
+        2
+      ],
+      [
+        2,
+        82,
+        1,
+        2
+      ],
+      [
+        4,
+        3,
+        66,
+        0
+      ],
+      [
+        7,
+        3,
+        2,
+        61
+      ]
+    ],
+    "hai_app_policy": {
+      "other_rejection_rate": 0.94253,
+      "issue_auto_accept_accuracy": 0.95062,
+      "issue_auto_accept_rate": 0.72603,
+      "issue_borderline_rate": 0.13699,
+      "issue_false_rejection_rate": 0.13699,
+      "false_critical_flood_count": 3,
+      "false_critical_flood_rate": 0.01288,
+      "ece_10_bin": 0.03762
+    }
+  },
+  "val_threshold_sweep": {
+    "0.55": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.90909,
+      "issue_auto_accept_rate": 0.91339,
+      "issue_borderline_rate": 0.02362,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    },
+    "0.60": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.93966,
+      "issue_auto_accept_rate": 0.88976,
+      "issue_borderline_rate": 0.04724,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    },
+    "0.65": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.9469,
+      "issue_auto_accept_rate": 0.86614,
+      "issue_borderline_rate": 0.07087,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    },
+    "0.70": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.94545,
+      "issue_auto_accept_rate": 0.84252,
+      "issue_borderline_rate": 0.09449,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    },
+    "0.75": {
+      "other_rejection_rate": 0.82692,
+      "issue_auto_accept_accuracy": 0.9434,
+      "issue_auto_accept_rate": 0.81102,
+      "issue_borderline_rate": 0.12598,
+      "issue_false_rejection_rate": 0.06299,
+      "false_critical_flood_count": 2,
+      "false_critical_flood_rate": 0.01439,
+      "ece_10_bin": 0.04747
+    }
+  },
+  "tflite_parity": {
+    "tflite_test_accuracy": 0.84314,
+    "max_abs_diff": 0.168508,
+    "mean_abs_diff": 0.011067,
+    "p95_abs_diff": 0.047906,
+    "top1_agreement": 0.96405,
+    "parity_thresholds": {
+      "max_abs_diff": 0.35,
+      "mean_abs_diff": 0.05,
+      "max_acc_drop": 0.03
+    },
+    "mean_latency_ms": 6.004,
+    "median_latency_ms": 5.549,
+    "tflite_hai_app_policy": {
+      "other_rejection_rate": 0.91954,
+      "issue_auto_accept_accuracy": 0.96129,
+      "issue_auto_accept_rate": 0.69406,
+      "issue_borderline_rate": 0.16438,
+      "issue_false_rejection_rate": 0.14155,
+      "false_critical_flood_count": 1,
+      "false_critical_flood_rate": 0.00429,
+      "ece_10_bin": 0.04233
+    }
+  }
+}

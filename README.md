@@ -53,6 +53,32 @@ The raw image dataset (`data/`, 1,490 JPEGs) is **excluded from Git** to keep th
 
 Full provenance, source URLs, and licenses for the 1,128 added external images are recorded in [`added_dataset_manifest.json`](added_dataset_manifest.json).
 
+## Latest Evaluation Results
+
+Full machine-readable metrics are saved in [`training_report.json`](training_report.json).
+
+| Metric | Value |
+|--------|-------|
+| Architecture | `MobileNetV2 (alpha=0.35)` (2-stage frozen-BN fine-tuning, TF `2.22.0`) |
+| Export / Size | `dynamic_range` via Keras 3 SavedModel — **581.26 KB** (budget ≤ 1024 KB) |
+| Median CPU Latency | **5.55 ms** (mean 6.00 ms) |
+| Validation Accuracy / Macro F1 (179 images) | **86.59%** / **0.868** |
+| Held-Out Test Keras Accuracy / Macro F1 (306 images) | **83.99%** / **0.839** |
+| **Held-Out Test TFLite Accuracy** | **84.31%** (top-1 agreement 96.41%, mean abs diff 0.0111, p95 diff 0.0479) |
+| **TFLite `hai_app` Auto-Accept Accuracy** (conf ≥ 0.65) | **96.13%** (69.4% auto-accepted, 16.4% borderline, 14.2% false-rejected) |
+| **TFLite `other` Rejection Rate** | **91.95%** |
+| **TFLite False Critical-Flood Alarms** (conf ≥ 0.75) | **1 / 233 (0.43%)** |
+| **TFLite Calibration (10-bin ECE)** | **0.0423** |
+
+### Per-Class Held-Out Test Metrics (Keras, 306 images)
+
+| Class | Precision | Recall | F1 | Support |
+|-------|-----------|--------|----|---------|
+| `flood` | 0.787 | 0.658 | 0.716 | 73 |
+| `other` | 0.746 | 0.943 | 0.833 | 87 |
+| `road` | 0.943 | 0.904 | 0.923 | 73 |
+| `trash` | 0.939 | 0.836 | 0.884 | 73 |
+
 ## Usage
 
 ### Google Colab (Recommended for Training)
@@ -101,6 +127,7 @@ python -m unittest discover -s tests -v
 - `scripts/dataset_audit.py` — Zero-dependency dataset & manifest integrity auditor (EXIF orientation, corruption/SEF handling, duplicate detection, source gaps, suspicious title check).
 - `scripts/predict_tflite.py` — Standalone TFLite contract verifier and CLI inference/evaluation script.
 - `tests/` — Deterministic stdlib unit tests for dataset auditing, notebook syntax/regressions, and contract validation.
+- `training_report.json` — Verified training, held-out evaluation, TFLite parity, and `hai_app` policy report for the latest release.
 - `added_dataset_manifest.json` — Metadata manifest for added external images (source, license, title, URL, split, class).
 - `requirements.txt` — Python dependencies for local notebook training.
 - `.gitignore` — Excludes raw dataset images, model binaries, caches, and environment files.
