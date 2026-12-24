@@ -39,7 +39,7 @@ Training uses `CategoricalCrossentropy(label_smoothing=0.05)` with per-sample cl
 
 Configured in Cell 1 of [`ModelHai.ipynb`](ModelHai.ipynb) via `MODEL_ARCH`:
 
-- **`mobilenetv2_transfer` (default):** ImageNet-pretrained `MobileNetV2(alpha=0.35)` with a lean head (`GAP -> Dropout(0.35) -> Dense(4)`), native `layers.Rescaling(scale=2.0, offset=-1.0)` (no `Lambda` layers), and 2-stage frozen-BatchNorm fine-tuning. Exports with `float16` weights (with automatic `dynamic_range` fallback if size exceeds `1024 KB`) while preserving unquantized `float32` input/output tensors.
+- **`mobilenetv2_transfer` (default):** ImageNet-pretrained `MobileNetV2(alpha=0.35)` with a lean head (`GAP -> Dropout(0.35) -> Dense(4)`), native `layers.Rescaling(scale=2.0, offset=-1.0)` (no `Lambda` layers), and 2-stage frozen-BatchNorm fine-tuning. Exports via Keras 3 SavedModel with `dynamic_range` quantization (INT8 weights with `float32` scales, avoiding `float16` NaN overflow/underflow) and probe-verified fallback while preserving unquantized `float32` input/output tensors.
 - **`custom_cnn`:** 5-block depthwise-separable CNN trained from scratch (~116K parameters, ~465 KB pure `float32`).
 
 ## Dataset Summary

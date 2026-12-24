@@ -130,6 +130,24 @@ class TestNotebookStructureAndRegressions(unittest.TestCase):
         self.assertIn("tflite_hai_app_policy", cell4)
         self.assertIn("hai_model_release.zip", cell4)
 
+    def test_cell4_defaults_dynamic_range_saved_model_and_probes_val_ds(self) -> None:
+        cell4 = self.code_cells[3]
+        self.assertIn('["dynamic_range", "float16"]', cell4)
+        self.assertIn("keras.export.ExportArchive()", cell4)
+        self.assertIn("from_saved_model(tmp_dir)", cell4)
+        self.assertIn('export_methods = ["saved_model", "concrete_function", "keras_model"]', cell4)
+        self.assertIn("probe_tflite_candidate", cell4)
+        self.assertIn("next(iter(val_ds))", cell4)
+        self.assertIn("np.all(np.isfinite(prob))", cell4)
+        self.assertNotIn("SELECT_TF_OPS", cell4)
+
+    def test_load_existing_checkpoint_and_shuffle_false(self) -> None:
+        cell1 = self.code_cells[0]
+        cell3 = self.code_cells[2]
+        self.assertIn("LOAD_EXISTING_CHECKPOINT = False", cell1)
+        self.assertIn("if LOAD_EXISTING_CHECKPOINT:", cell3)
+        self.assertEqual(cell3.count("shuffle=False"), 3)
+
     def test_no_hardcoded_secrets_or_tokens(self) -> None:
         secret_pattern = re.compile(r"(AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36})")
         targets = [
