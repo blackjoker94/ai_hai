@@ -137,7 +137,10 @@ class TestNotebookStructureAndRegressions(unittest.TestCase):
         self.assertIn("from_saved_model(tmp_dir)", cell4)
         self.assertIn('export_methods = ["saved_model", "concrete_function", "keras_model"]', cell4)
         self.assertIn("probe_tflite_candidate", cell4)
-        self.assertIn("next(iter(val_ds))", cell4)
+        self.assertIn("for bx, by in val_ds:", cell4)
+        self.assertIn("PARITY_THRESHOLDS", cell4)
+        self.assertIn("mean_abs_diff", cell4)
+        self.assertIn("max_acc_drop", cell4)
         self.assertIn("np.all(np.isfinite(prob))", cell4)
         self.assertNotIn("SELECT_TF_OPS", cell4)
 
