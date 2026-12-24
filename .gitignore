@@ -1,5 +1,7 @@
-# Dataset (303 MB / 1,521 third-party images — tracked via added_dataset_manifest.json)
+# Dataset (303 MB / third-party images — tracked via added_dataset_manifest.json)
 data/
+colab_bundle/
+*.zip
 
 # Model artifacts & training outputs (reproducible via ModelHai.ipynb; attach releases instead)
 outputs/
