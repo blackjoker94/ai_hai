@@ -112,6 +112,24 @@ class TestNotebookStructureAndRegressions(unittest.TestCase):
         self.assertIn('"hai_app_policy"', cell3)
         self.assertIn('"hai_app_thresholds"', cell4)
 
+    def test_colab_zip_staging_and_output_dir(self) -> None:
+        cell1 = self.code_cells[0]
+        self.assertIn("import zipfile", cell1)
+        self.assertIn("DRIVE_DATA_ZIP", cell1)
+        self.assertIn("/content/data", cell1)
+        self.assertIn("ai_hai_outputs", cell1)
+
+    def test_cell3_explicit_unfreeze_local_ckpt_and_val_sweep(self) -> None:
+        cell3 = self.code_cells[2]
+        self.assertIn("layer.trainable = True", cell3)
+        self.assertIn("tempfile.mkdtemp", cell3)
+        self.assertIn("val_threshold_sweep", cell3)
+
+    def test_cell4_tflite_policy_and_release_zip(self) -> None:
+        cell4 = self.code_cells[3]
+        self.assertIn("tflite_hai_app_policy", cell4)
+        self.assertIn("hai_model_release.zip", cell4)
+
     def test_no_hardcoded_secrets_or_tokens(self) -> None:
         secret_pattern = re.compile(r"(AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36})")
         targets = [
