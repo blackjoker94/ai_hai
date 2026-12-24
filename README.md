@@ -44,21 +44,26 @@ Configured in Cell 1 of [`ModelHai.ipynb`](ModelHai.ipynb) via `MODEL_ARCH`:
 
 ## Dataset Summary
 
-The raw image dataset (`data/`, ~303 MB, 1,521 JPEGs) is **excluded from Git** to keep the repository lightweight and to respect third-party image licenses (`CC BY`, `CC BY-SA`, `MIT`, academic datasets).
+The raw image dataset (`data/`, 1,490 JPEGs) is **excluded from Git** to keep the repository lightweight and to respect third-party image licenses (`CC BY`, `CC BY-SA`, `MIT`, academic datasets).
 
 | Split | `flood` | `other` | `road` | `trash` | Total |
 |-------|---------|---------|--------|---------|-------|
-| `train` (split 85/15 into train/val inside notebook) | 290 | 345 | 290 | 290 | **1,215** |
+| `train` (split 85/15 into train/val inside notebook) | 264 | 345 | 285 | 290 | **1,184** |
 | `test` (strictly held-out) | 73 | 87 | 73 | 73 | **306** |
 
-Full provenance, source URLs, and licenses for the 1,159 added external images are recorded in [`added_dataset_manifest.json`](added_dataset_manifest.json).
+Full provenance, source URLs, and licenses for the 1,128 added external images are recorded in [`added_dataset_manifest.json`](added_dataset_manifest.json).
 
 ## Usage
 
 ### Google Colab (Recommended for Training)
-1. Upload your `data/` folder to Google Drive at `/MyDrive/data/` (containing `train/` and `test/` class subfolders).
-2. Open [`ModelHai.ipynb`](ModelHai.ipynb) in Google Colab (recommended runtime: **T4 GPU**) and run cells 1–5.
-3. The notebook saves and downloads `GradModel0.1.tflite` and `GradLabels.txt` (plus `training_report.json`) after strictly verifying the exported TFLite I/O contract and running full held-out test-set parity checks against Keras.
+1. Package your dataset locally into a verified zip archive (fast upload + auto-stages to Colab's local SSD):
+   ```bash
+   python scripts/prepare_colab_bundle.py --include-notebook
+   ```
+   This validates images & manifest, checks for cross-split/cross-class visual near-duplicates, keeps `test/` byte-identical, optionally downscales oversized `train/` images (`> 1024px`), and writes `colab_bundle/data.zip` + `colab_bundle/ModelHai.ipynb`.
+2. Upload `data.zip` to Google Drive at `/MyDrive/data.zip` (or upload the raw `data/` folder to `/MyDrive/data/`).
+3. Open [`ModelHai.ipynb`](ModelHai.ipynb) in Google Colab (recommended runtime: **T4 GPU**) and run cells 1–5. Cell 1 automatically extracts `/MyDrive/data.zip` to `/content/data` for fast training I/O.
+4. Outputs are saved to `/MyDrive/ai_hai_outputs/` and packaged into `hai_model_release.zip` (containing `GradModel0.1.tflite`, `GradLabels.txt`, `LightModel.tflite`, `labels.txt`, and `training_report.json`) for a single browser download.
 
 ### Local Setup
 ```bash
@@ -92,6 +97,7 @@ python -m unittest discover -s tests -v
 ## Project Files
 
 - `ModelHai.ipynb` — End-to-end validation, stratified 3-way split, transfer learning / custom CNN training, unbiased held-out evaluation, error analysis gallery, TFLite export, contract & parity verification, and standalone-safe inference testing.
+- `scripts/prepare_colab_bundle.py` — Validates dataset/manifest, checks near-duplicates, downscales oversized `train/` images (keeping `test/` verbatim), and builds a CRC-verified `data.zip` for fast Colab uploads.
 - `scripts/dataset_audit.py` — Zero-dependency dataset & manifest integrity auditor (EXIF orientation, corruption/SEF handling, duplicate detection, source gaps, suspicious title check).
 - `scripts/predict_tflite.py` — Standalone TFLite contract verifier and CLI inference/evaluation script.
 - `tests/` — Deterministic stdlib unit tests for dataset auditing, notebook syntax/regressions, and contract validation.
